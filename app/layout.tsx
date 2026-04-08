@@ -1,32 +1,16 @@
-import type { Metadata } from 'next'
-import { Nunito_Sans, Geist_Mono } from 'next/font/google'
-import { Lato } from 'next/font/google'
-import { Manrope } from 'next/font/google'
+import type { Metadata, Viewport } from 'next'
+import { Inter, Geist_Mono } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
 
-// Main font - Nunito Sans (closest to Avenir)
-const nunitoSans = Nunito_Sans({
+// Modern font - Inter (excellent readability and hierarchy)
+const inter = Inter({
   subsets: ['latin'],
   variable: '--font-sans',
-  weight: ['400', '500', '600', '700'], // Common weights for Avenir feel
   display: 'swap',
 });
 
-const lato = Lato({
-  subsets: ['latin'],
-  variable: '--font-sans',
-  weight: ['400', '700'],  
-});
-
-const manrope = Manrope({
-  subsets: ['latin'],
-  variable: '--font-sans',
-  weight: ['400', '500', '600', '700'], // Good range for UI
-  display: 'swap',
-});
-
-// Mono font (kept as before)
+// Mono font
 const geistMono = Geist_Mono({
   subsets: ['latin'],
   variable: '--font-mono',
@@ -46,13 +30,19 @@ export const metadata: Metadata = {
   },
 }
 
+export const viewport: Viewport = {
+  themeColor: '#10b981',
+  width: 'device-width',
+  initialScale: 1,
+}
+
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className={`${manrope.variable} ${geistMono.variable}`}>
+    <html lang="en" className={`${inter.variable} ${geistMono.variable}`}>
       <body className="font-sans antialiased">
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}

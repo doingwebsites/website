@@ -6,6 +6,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion"
+import { motion } from "framer-motion"
 
 const faqs = [
   {
@@ -37,30 +38,53 @@ const faqs = [
 
 export function FAQ() {
   return (
-    <section id="faq" className="px-4 py-24 md:px-6 mb-[100px]">
-      <div className="container mx-auto">
-        <div className="mx-auto mb-16 max-w-3xl text-center">
-          <h2 className="text-balance text-3xl font-bold tracking-tight text-[#279389] md:text-6xl">
-            Frequently asked questions
+    <section id="faq" className="relative px-4 py-24 md:px-6 md:py-32 overflow-hidden">
+      {/* Background */}
+      <div className="absolute inset-0 bg-white" />
+      <div className="absolute bottom-0 left-1/4 w-96 h-96 bg-emerald-500/5 rounded-full blur-3xl" />
+
+      <div className="container relative mx-auto">
+        <motion.div 
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="mx-auto mb-16 max-w-3xl text-center"
+        >
+          <h2 className="text-balance text-4xl font-bold tracking-tight text-slate-900 md:text-5xl lg:text-6xl">
+            Frequently asked <span className="gradient-text">questions</span>
           </h2>
-          <p className="mt-4 text-pretty text-lg text-muted-foreground">
+          <p className="mt-6 text-lg text-slate-600 md:text-xl">
             Everything you need to know about Smart.R
           </p>
-        </div>
-        <div className="mx-auto max-w-2xl">
-          <Accordion type="single" collapsible className="w-full">
-            {faqs.map((faq, index) => (
-              <AccordionItem key={index} value={`item-${index}`}>
-                <AccordionTrigger className="text-left">
-                  {faq.question}
-                </AccordionTrigger>
-                <AccordionContent className="text-muted-foreground">
-                  {faq.answer}
-                </AccordionContent>
-              </AccordionItem>
-            ))}
-          </Accordion>
-        </div>
+        </motion.div>
+
+        <motion.div 
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6, delay: 0.1 }}
+          className="mx-auto max-w-3xl"
+        >
+          <div className="glass-card rounded-2xl p-6 md:p-8 shadow-lg">
+            <Accordion type="single" collapsible className="w-full">
+              {faqs.map((faq, index) => (
+                <AccordionItem 
+                  key={index} 
+                  value={`item-${index}`}
+                  className="border-b border-slate-100 last:border-0"
+                >
+                  <AccordionTrigger className="text-left text-lg font-semibold text-slate-900 hover:text-emerald-600 transition-colors py-6 [&[data-state=open]]:text-emerald-600">
+                    {faq.question}
+                  </AccordionTrigger>
+                  <AccordionContent className="text-slate-600 leading-relaxed pb-6">
+                    {faq.answer}
+                  </AccordionContent>
+                </AccordionItem>
+              ))}
+            </Accordion>
+          </div>
+        </motion.div>
       </div>
     </section>
   )

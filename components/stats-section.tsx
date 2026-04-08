@@ -1,10 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { motion } from "framer-motion";
 
 export function StatsSection() {
-  const sectionRef = useRef(null);
-  const [visibleLines, setVisibleLines] = useState([]); // Removed TypeScript type
+  const sectionRef = useRef<HTMLDivElement>(null);
+  const [visibleLines, setVisibleLines] = useState<number[]>([]);
 
   const floatingIcons = [
     { src: "/icons/uk.png", size: 48, top: "8%", left: "5%", delay: 0 },
@@ -50,84 +51,82 @@ export function StatsSection() {
   return (
     <section
       ref={sectionRef}
-      className="relative bg-transparent py-20 md:py-32 overflow-hidden w-full"
+      className="relative py-24 md:py-32 overflow-hidden"
     >
-      <div className="w-full max-w-[95%] mx-auto px-6">
-        <div className="h-[85vh] md:h-[90vh] flex flex-col justify-center relative border border-white/10 rounded-3xl bg-transparent overflow-hidden">
+      {/* Background */}
+      <div className="absolute inset-0 bg-slate-50" />
+
+      <div className="container relative mx-auto px-4 md:px-6">
+        <div className="min-h-[70vh] flex flex-col justify-center relative rounded-3xl bg-white border border-slate-200/60 shadow-xl overflow-hidden">
 
           {/* Background grid */}
-          <div className="absolute inset-0 bg-[radial-gradient(#27272a_1px,transparent_.1px)] opacity-30 rounded-3xl" />
+          <div className="absolute inset-0 bg-[radial-gradient(#e2e8f0_1px,transparent_1px)] [background-size:24px_24px] opacity-50" />
 
-          {/* FLOATING ICONS */}
-          <div className="absolute inset-0 pointer-events-none z-0">
+          {/* Floating icons */}
+          <div className="absolute inset-0 pointer-events-none">
             {floatingIcons.map((icon, i) => (
-              <img
+              <motion.img
                 key={i}
                 src={icon.src}
                 alt=""
-                className={`absolute opacity-40 transition-opacity duration-300 floating-icon-${i % 2}`}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 0.3 }}
+                transition={{ delay: icon.delay }}
+                className="absolute"
                 style={{
-                  width: icon.size * 1.5,
-                  height: icon.size * 1.5,
+                  width: icon.size * 1.2,
+                  height: icon.size * 1.2,
                   top: icon.top,
                   left: icon.left,
+                  animation: `float ${12 + i}s ease-in-out infinite`,
                   animationDelay: `-${icon.delay}s`,
                 }}
               />
             ))}
           </div>
 
-          <div className="relative z-10 text-center px-6">
-            <p className="text-2xl font-bold text-[#279389] mb-16">
+          <div className="relative z-10 text-center px-6 py-20">
+            <motion.p 
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5 }}
+              className="text-lg font-semibold text-emerald-600 mb-12"
+            >
               Engineered for flexibility
-            </p>
+            </motion.p>
 
-            <div className="space-y-28 md:space-y-8">
+            <div className="space-y-8 md:space-y-6">
               {stats.map((stat, index) => (
-                <div
+                <motion.div
                   key={index}
-                  className={`stat-line transition-all duration-1000 ease-out ${
-                    visibleLines.includes(index)
-                      ? "opacity-100 translate-y-0"
-                      : "opacity-0 translate-y-24"
-                  }`}
-                  style={{ transitionDelay: `${index * 150}ms` }}
+                  initial={{ opacity: 0, y: 30 }}
+                  animate={visibleLines.includes(index) ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
+                  transition={{ duration: 0.6, delay: index * 0.15 }}
                 >
-                  <p className="text-6xl md:text-7xl font-bold tracking-tighter text-black">
+                  <p className="text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight text-slate-900">
                     {stat.text}
                   </p>
-                </div>
+                </motion.div>
               ))}
             </div>
 
-            <p className={`mt-20 text-xl md:text-2xl text-zinc-400 font-medium transition-all duration-1000 ${
-              visibleLines.includes(2) ? "opacity-100 translate-y-0" : "opacity-0 translate-y-12"
-            }`}>
+            <motion.p 
+              initial={{ opacity: 0 }}
+              animate={visibleLines.includes(2) ? { opacity: 1 } : { opacity: 0 }}
+              transition={{ duration: 0.6, delay: 0.5 }}
+              className="mt-12 text-xl text-slate-500 font-medium"
+            >
               Find what matters instantly
-            </p>
+            </motion.p>
           </div>
         </div>
       </div>
 
       <style jsx global>{`
         @keyframes float {
-          0%, 100% { transform: translate(0px, 0px) rotate(0deg); }
-          50%      { transform: translate(125px, -100px) rotate(0deg); }
-        }
-
-        @keyframes floatReverse {
-          0%, 100% { transform: translate(0px, 0px) rotate(0deg); }
-          50%      { transform: translate(-125px, -90px) rotate(0deg); }
-        }
-
-        .floating-icon-0, .floating-icon-2, .floating-icon-4,
-        .floating-icon-6, .floating-icon-8, .floating-icon-10 {
-          animation: float 12s ease-in-out infinite;
-        }
-
-        .floating-icon-1, .floating-icon-3, .floating-icon-5,
-        .floating-icon-7, .floating-icon-9, .floating-icon-11 {
-          animation: floatReverse 13s ease-in-out infinite;
+          0%, 100% { transform: translate(0px, 0px); }
+          50% { transform: translate(30px, -30px); }
         }
       `}</style>
     </section>

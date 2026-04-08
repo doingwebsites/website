@@ -1,6 +1,18 @@
 "use client"
 
 import { motion } from "framer-motion"
+import { ReactNode } from "react"
+
+interface ScrollRevealProps {
+  children: ReactNode
+  delay?: number
+  duration?: number
+  y?: number
+  scale?: number
+  blur?: number
+  once?: boolean
+  className?: string
+}
 
 export function ScrollReveal({
   children,
@@ -11,7 +23,7 @@ export function ScrollReveal({
   blur = 8,
   once = true,
   className = "",
-}) {
+}: ScrollRevealProps) {
   return (
     <motion.div
       className={className}
