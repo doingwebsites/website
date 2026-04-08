@@ -1,55 +1,46 @@
-"use client";
+"use client"
 
-import { Button } from "@/components/ui/button";
-import { ArrowRight, Play, Sparkles } from "lucide-react";
-import Image from "next/image";
-import { motion } from "framer-motion";
+import { Button } from "@/components/ui/button"
+import { ArrowRight, Play, Sparkles } from "lucide-react"
+import Image from "next/image"
+import { motion } from "framer-motion"
 
 export function Hero() {
   return (
-    <section className="relative overflow-hidden px-4 pt-32 pb-20 md:pt-40 md:pb-32">
-      {/* Background decorations */}
-      <div className="absolute inset-0 hero-gradient" />
-      <div className="absolute top-20 left-10 w-72 h-72 bg-emerald-500/10 rounded-full blur-3xl" />
-      <div className="absolute bottom-20 right-10 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl" />
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-gradient-radial from-emerald-500/5 to-transparent rounded-full" />
+    <section className="relative min-h-screen overflow-hidden px-4 pt-32 pb-20 md:pt-40 md:pb-32 bg-gradient-hero">
+      {/* Animated orbs */}
+      <div className="orb orb-violet w-[500px] h-[500px] -top-48 -left-48" />
+      <div className="orb orb-cyan w-[400px] h-[400px] top-1/3 -right-32" style={{ animationDelay: "2s" }} />
+      <div className="orb orb-purple w-[300px] h-[300px] bottom-20 left-1/4" style={{ animationDelay: "4s" }} />
+      
+      {/* Grid pattern overlay */}
+      <div className="absolute inset-0 grid-pattern opacity-50" />
+      
+      {/* Noise texture */}
+      <div className="absolute inset-0 noise-overlay pointer-events-none" />
       
       <div className="container relative mx-auto">
         <div className="mx-auto max-w-5xl text-center">
-          {/* Badge */}
+          {/* Announcement badge */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            className="mb-8 inline-flex items-center gap-2 rounded-full bg-emerald-500/10 px-4 py-2 text-sm font-medium text-emerald-700 border border-emerald-500/20"
+            className="mb-8 inline-flex items-center gap-2 rounded-full bg-violet-500/10 border border-violet-500/20 px-4 py-2 text-sm font-medium text-violet-300"
           >
-            <Sparkles className="size-4" />
+            <span className="relative flex h-2 w-2">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-violet-400 opacity-75" />
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-violet-500" />
+            </span>
             Built by recruiters, for recruiters
           </motion.div>
 
-          {/* Logo */}
-          <motion.div 
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="mb-8 flex justify-center"
-          >
-            <Image
-              src="/smart-logo.png"
-              alt="Smart.R Logo"
-              width={180}
-              height={60}
-              className="h-14 w-auto"
-              priority
-            />
-          </motion.div>
-
-          {/* Main headline */}
+          {/* Main headline - Big and bold like the inspiration */}
           <motion.h1 
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="text-balance text-5xl font-bold tracking-tight text-slate-900 md:text-6xl lg:text-7xl xl:text-8xl"
+            transition={{ duration: 0.6, delay: 0.1 }}
+            className="text-balance text-5xl font-bold tracking-tight text-white md:text-7xl lg:text-8xl"
           >
             The All-in-One
             <br />
@@ -59,8 +50,8 @@ export function Hero() {
           <motion.p 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.3 }}
-            className="mx-auto mt-8 max-w-2xl text-pretty text-xl text-slate-600 md:text-2xl"
+            transition={{ duration: 0.5, delay: 0.2 }}
+            className="mx-auto mt-8 max-w-xl text-pretty text-xl text-zinc-400 md:text-2xl"
           >
             From candidate sourcing to hire in one go.
           </motion.p>
@@ -69,12 +60,12 @@ export function Hero() {
           <motion.div 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.4 }}
+            transition={{ duration: 0.5, delay: 0.3 }}
             className="mt-12 flex flex-col items-center justify-center gap-4 sm:flex-row"
           >
             <Button 
               size="lg"
-              className="group min-w-[200px] rounded-full bg-emerald-500 px-8 py-7 text-lg font-semibold text-white shadow-lg shadow-emerald-500/25 transition-all hover:bg-emerald-600 hover:shadow-xl hover:shadow-emerald-500/30 hover:-translate-y-0.5 animate-float"
+              className="group min-w-[200px] btn-primary rounded-full px-8 py-7 text-lg font-semibold text-white"
             >
               Book a Demo
               <ArrowRight className="ml-2 size-5 transition-transform group-hover:translate-x-1" />
@@ -82,9 +73,9 @@ export function Hero() {
             <Button 
               size="lg"
               variant="outline"
-              className="min-w-[200px] rounded-full border-2 border-slate-200 bg-white/80 px-8 py-7 text-lg font-semibold text-slate-700 backdrop-blur-sm transition-all hover:border-emerald-500/50 hover:bg-white hover:-translate-y-0.5"
+              className="min-w-[200px] btn-secondary rounded-full px-8 py-7 text-lg font-semibold text-zinc-300"
             >
-              <Play className="mr-2 size-5 text-emerald-500" />
+              <Play className="mr-2 size-5 text-violet-400" />
               Watch Demo
             </Button>
           </motion.div>
@@ -93,89 +84,99 @@ export function Hero() {
           <motion.div 
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ duration: 0.5, delay: 0.6 }}
-            className="mt-16 flex flex-col items-center gap-4"
+            transition={{ duration: 0.5, delay: 0.5 }}
+            className="mt-20"
           >
-            <p className="text-sm text-slate-500">Trusted by forward-thinking teams</p>
-            <div className="flex items-center gap-8 opacity-50">
-              <div className="h-8 w-24 rounded bg-slate-300" />
-              <div className="h-8 w-28 rounded bg-slate-300" />
-              <div className="h-8 w-20 rounded bg-slate-300" />
-              <div className="hidden sm:block h-8 w-24 rounded bg-slate-300" />
-              <div className="hidden md:block h-8 w-28 rounded bg-slate-300" />
+            <p className="text-sm text-zinc-500 mb-8">Trusted by forward-thinking teams</p>
+            <div className="flex items-center justify-center gap-12 flex-wrap opacity-40">
+              <div className="h-6 w-20 rounded bg-zinc-700" />
+              <div className="h-6 w-24 rounded bg-zinc-700" />
+              <div className="h-6 w-16 rounded bg-zinc-700" />
+              <div className="h-6 w-20 rounded bg-zinc-700" />
+              <div className="h-6 w-24 rounded bg-zinc-700" />
             </div>
           </motion.div>
         </div>
 
-        {/* Dashboard Preview */}
+        {/* Dashboard Preview - Cinematic with gradient border */}
         <motion.div 
-          initial={{ opacity: 0, y: 60 }}
+          initial={{ opacity: 0, y: 80 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.5 }}
-          className="mx-auto mt-20 max-w-6xl"
+          transition={{ duration: 0.8, delay: 0.4 }}
+          className="mx-auto mt-24 max-w-6xl"
         >
-          <div className="relative rounded-2xl border border-slate-200/60 bg-white/50 p-2 shadow-2xl shadow-slate-900/10 backdrop-blur-sm">
-            {/* Browser chrome */}
-            <div className="flex items-center gap-2 rounded-t-xl bg-slate-100/80 px-4 py-3">
-              <div className="flex gap-2">
-                <div className="size-3 rounded-full bg-red-400" />
-                <div className="size-3 rounded-full bg-amber-400" />
-                <div className="size-3 rounded-full bg-emerald-400" />
-              </div>
-              <div className="ml-4 flex-1">
-                <div className="mx-auto max-w-md rounded-md bg-white/80 px-4 py-1.5 text-xs text-slate-400">
-                  app.smartr.io/dashboard
+          <div className="relative">
+            {/* Glow effect behind */}
+            <div className="absolute -inset-4 bg-gradient-to-r from-violet-500/20 via-cyan-500/20 to-violet-500/20 rounded-3xl blur-2xl opacity-60" />
+            
+            {/* Main card with gradient border */}
+            <div className="gradient-border relative">
+              <div className="bg-zinc-900 rounded-xl overflow-hidden">
+                {/* Browser chrome */}
+                <div className="flex items-center gap-3 bg-zinc-800/80 px-4 py-3 border-b border-zinc-700/50">
+                  <div className="flex gap-2">
+                    <div className="size-3 rounded-full bg-zinc-600 hover:bg-red-400 transition-colors" />
+                    <div className="size-3 rounded-full bg-zinc-600 hover:bg-amber-400 transition-colors" />
+                    <div className="size-3 rounded-full bg-zinc-600 hover:bg-green-400 transition-colors" />
+                  </div>
+                  <div className="flex-1 flex justify-center">
+                    <div className="flex items-center gap-2 rounded-lg bg-zinc-900/80 px-4 py-1.5 text-xs text-zinc-500 border border-zinc-700/50">
+                      <div className="size-3 rounded-full bg-green-500/50" />
+                      app.smartr.io/dashboard
+                    </div>
+                  </div>
+                  <div className="w-16" />
+                </div>
+                
+                {/* Dashboard image */}
+                <div className="relative aspect-[16/9] w-full">
+                  <Image
+                    src="/system-image.png"
+                    alt="Smart.R Dashboard Preview"
+                    fill
+                    className="object-cover object-top"
+                    priority
+                  />
+                  {/* Gradient overlay at bottom */}
+                  <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-zinc-900 to-transparent" />
                 </div>
               </div>
-            </div>
-            
-            {/* Dashboard image */}
-            <div className="relative aspect-[16/9] w-full overflow-hidden rounded-b-xl">
-              <Image
-                src="/system-image.png"
-                alt="Smart.R Dashboard Preview"
-                fill
-                className="object-cover object-top"
-                priority
-              />
-              {/* Subtle gradient overlay at bottom */}
-              <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-white/90 to-transparent" />
             </div>
           </div>
 
-          {/* Floating elements around dashboard */}
+          {/* Floating cards */}
           <motion.div 
-            initial={{ opacity: 0, x: -20 }}
+            initial={{ opacity: 0, x: -40 }}
             animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.5, delay: 0.8 }}
-            className="absolute -left-4 top-1/3 hidden lg:block"
+            transition={{ duration: 0.6, delay: 0.8 }}
+            className="absolute left-0 top-1/3 hidden xl:block"
           >
-            <div className="glass-card rounded-xl p-4 shadow-lg">
+            <div className="glass-card rounded-xl p-4 animate-float">
               <div className="flex items-center gap-3">
-                <div className="flex size-10 items-center justify-center rounded-full bg-emerald-500/10">
-                  <Sparkles className="size-5 text-emerald-500" />
+                <div className="flex size-10 items-center justify-center rounded-lg bg-violet-500/20">
+                  <Sparkles className="size-5 text-violet-400" />
                 </div>
                 <div>
-                  <p className="text-sm font-semibold text-slate-900">AI Screening</p>
-                  <p className="text-xs text-slate-500">Active</p>
+                  <p className="text-sm font-semibold text-white">AI Screening</p>
+                  <p className="text-xs text-zinc-500">247 candidates processed</p>
                 </div>
               </div>
             </div>
           </motion.div>
 
           <motion.div 
-            initial={{ opacity: 0, x: 20 }}
+            initial={{ opacity: 0, x: 40 }}
             animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.5, delay: 0.9 }}
-            className="absolute -right-4 top-1/2 hidden lg:block"
+            transition={{ duration: 0.6, delay: 0.9 }}
+            className="absolute right-0 top-1/2 hidden xl:block"
           >
-            <div className="glass-card rounded-xl p-4 shadow-lg">
-              <p className="text-2xl font-bold text-emerald-500">87%</p>
-              <p className="text-xs text-slate-500">Match Rate</p>
+            <div className="glass-card rounded-xl p-4 animate-float" style={{ animationDelay: "1s" }}>
+              <p className="text-3xl font-bold gradient-text">87%</p>
+              <p className="text-xs text-zinc-500">Match Rate</p>
             </div>
           </motion.div>
         </motion.div>
       </div>
     </section>
-  );
+  )
 }

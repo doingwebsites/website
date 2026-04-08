@@ -1,11 +1,11 @@
-"use client";
+"use client"
 
-import { useEffect, useRef, useState } from "react";
-import { motion } from "framer-motion";
+import { useEffect, useRef, useState } from "react"
+import { motion } from "framer-motion"
 
 export function StatsSection() {
-  const sectionRef = useRef<HTMLDivElement>(null);
-  const [visibleLines, setVisibleLines] = useState<number[]>([]);
+  const sectionRef = useRef<HTMLDivElement>(null)
+  const [visibleLines, setVisibleLines] = useState<number[]>([])
 
   const floatingIcons = [
     { src: "/icons/uk.png", size: 48, top: "8%", left: "5%", delay: 0 },
@@ -19,34 +19,34 @@ export function StatsSection() {
     { src: "/icons/chart.png", size: 45, top: "22%", left: "45%", delay: 1.9 },
     { src: "/icons/screen.png", size: 49, top: "48%", left: "55%", delay: 0.9 },
     { src: "/icons/case.png", size: 49, top: "60%", left: "40%", delay: 0.5 },
-  ];
+  ]
 
   const stats = [
     { text: "Scalable workflows" },
     { text: "Multi-language ready" },
     { text: "Designed for any industry" },
-  ];
+  ]
 
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            setVisibleLines([0, 1, 2]);
+            setVisibleLines([0, 1, 2])
           } else {
-            setVisibleLines([]);
+            setVisibleLines([])
           }
-        });
+        })
       },
       { threshold: 0.3 }
-    );
+    )
 
     if (sectionRef.current) {
-      observer.observe(sectionRef.current);
+      observer.observe(sectionRef.current)
     }
 
-    return () => observer.disconnect();
-  }, []);
+    return () => observer.disconnect()
+  }, [])
 
   return (
     <section
@@ -54,13 +54,17 @@ export function StatsSection() {
       className="relative py-24 md:py-32 overflow-hidden"
     >
       {/* Background */}
-      <div className="absolute inset-0 bg-slate-50" />
+      <div className="absolute inset-0 bg-zinc-900" />
 
       <div className="container relative mx-auto px-4 md:px-6">
-        <div className="min-h-[70vh] flex flex-col justify-center relative rounded-3xl bg-white border border-slate-200/60 shadow-xl overflow-hidden">
+        <div className="min-h-[70vh] flex flex-col justify-center relative rounded-3xl bg-zinc-950 border border-zinc-800 shadow-2xl overflow-hidden">
 
           {/* Background grid */}
-          <div className="absolute inset-0 bg-[radial-gradient(#e2e8f0_1px,transparent_1px)] [background-size:24px_24px] opacity-50" />
+          <div className="absolute inset-0 bg-[radial-gradient(#27272a_1px,transparent_1px)] [background-size:24px_24px] opacity-50" />
+          
+          {/* Gradient orbs */}
+          <div className="absolute top-0 left-1/4 w-96 h-96 bg-violet-500/10 rounded-full blur-3xl" />
+          <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl" />
 
           {/* Floating icons */}
           <div className="absolute inset-0 pointer-events-none">
@@ -70,9 +74,9 @@ export function StatsSection() {
                 src={icon.src}
                 alt=""
                 initial={{ opacity: 0 }}
-                animate={{ opacity: 0.3 }}
+                animate={{ opacity: 0.25 }}
                 transition={{ delay: icon.delay }}
-                className="absolute"
+                className="absolute brightness-0 invert"
                 style={{
                   width: icon.size * 1.2,
                   height: icon.size * 1.2,
@@ -91,7 +95,7 @@ export function StatsSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
-              className="text-lg font-semibold text-emerald-600 mb-12"
+              className="text-lg font-semibold text-violet-400 mb-12"
             >
               Engineered for flexibility
             </motion.p>
@@ -104,7 +108,7 @@ export function StatsSection() {
                   animate={visibleLines.includes(index) ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
                   transition={{ duration: 0.6, delay: index * 0.15 }}
                 >
-                  <p className="text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight text-slate-900">
+                  <p className="text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight text-white">
                     {stat.text}
                   </p>
                 </motion.div>
@@ -115,7 +119,7 @@ export function StatsSection() {
               initial={{ opacity: 0 }}
               animate={visibleLines.includes(2) ? { opacity: 1 } : { opacity: 0 }}
               transition={{ duration: 0.6, delay: 0.5 }}
-              className="mt-12 text-xl text-slate-500 font-medium"
+              className="mt-12 text-xl text-zinc-500 font-medium"
             >
               Find what matters instantly
             </motion.p>
@@ -130,5 +134,5 @@ export function StatsSection() {
         }
       `}</style>
     </section>
-  );
+  )
 }

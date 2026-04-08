@@ -40,8 +40,9 @@ export function FAQ() {
   return (
     <section id="faq" className="relative px-4 py-24 md:px-6 md:py-32 overflow-hidden">
       {/* Background */}
-      <div className="absolute inset-0 bg-white" />
-      <div className="absolute bottom-0 left-1/4 w-96 h-96 bg-emerald-500/5 rounded-full blur-3xl" />
+      <div className="absolute inset-0 bg-zinc-950" />
+      <div className="absolute inset-0 grid-pattern" />
+      <div className="orb orb-violet w-[400px] h-[400px] bottom-0 left-1/4 opacity-20" />
 
       <div className="container relative mx-auto">
         <motion.div 
@@ -51,10 +52,10 @@ export function FAQ() {
           transition={{ duration: 0.6 }}
           className="mx-auto mb-16 max-w-3xl text-center"
         >
-          <h2 className="text-balance text-4xl font-bold tracking-tight text-slate-900 md:text-5xl lg:text-6xl">
+          <h2 className="text-balance text-4xl font-bold tracking-tight text-white md:text-5xl lg:text-6xl">
             Frequently asked <span className="gradient-text">questions</span>
           </h2>
-          <p className="mt-6 text-lg text-slate-600 md:text-xl">
+          <p className="mt-6 text-lg text-zinc-400 md:text-xl">
             Everything you need to know about Smart.R
           </p>
         </motion.div>
@@ -66,18 +67,18 @@ export function FAQ() {
           transition={{ duration: 0.6, delay: 0.1 }}
           className="mx-auto max-w-3xl"
         >
-          <div className="glass-card rounded-2xl p-6 md:p-8 shadow-lg">
+          <div className="glass-card rounded-2xl p-6 md:p-8 border border-zinc-800">
             <Accordion type="single" collapsible className="w-full">
               {faqs.map((faq, index) => (
                 <AccordionItem 
                   key={index} 
                   value={`item-${index}`}
-                  className="border-b border-slate-100 last:border-0"
+                  className="border-b border-zinc-800 last:border-0"
                 >
-                  <AccordionTrigger className="text-left text-lg font-semibold text-slate-900 hover:text-emerald-600 transition-colors py-6 [&[data-state=open]]:text-emerald-600">
+                  <AccordionTrigger className="text-left text-lg font-semibold text-white hover:text-violet-400 transition-colors py-6 [&[data-state=open]]:text-violet-400">
                     {faq.question}
                   </AccordionTrigger>
-                  <AccordionContent className="text-slate-600 leading-relaxed pb-6">
+                  <AccordionContent className="text-zinc-400 leading-relaxed pb-6">
                     {faq.answer}
                   </AccordionContent>
                 </AccordionItem>

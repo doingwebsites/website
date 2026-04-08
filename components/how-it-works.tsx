@@ -1,8 +1,8 @@
-"use client";
+"use client"
 
-import { FileText, Search, Users, CheckCircle2, UserCheck, Briefcase, ShieldCheck, Award } from "lucide-react";
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { FileText, Search, Users, CheckCircle2, UserCheck, Briefcase, ShieldCheck, Award } from "lucide-react"
+import { useState } from "react"
+import { motion, AnimatePresence } from "framer-motion"
 
 const allSteps = {
   "Recruiter": [
@@ -83,23 +83,22 @@ const allSteps = {
       description: "Monitor platform usage, performance, and generate reports.",
     },
   ],
-} as const;
+} as const
 
-const tabs = ["Recruiter", "HR", "Administrator"] as const;
-
-type TabType = (typeof tabs)[number];
+const tabs = ["Recruiter", "HR", "Administrator"] as const
+type TabType = (typeof tabs)[number]
 
 export function HowItWorks() {
-  const [activeTab, setActiveTab] = useState<TabType>("Recruiter");
-
-  const currentSteps = allSteps[activeTab];
+  const [activeTab, setActiveTab] = useState<TabType>("Recruiter")
+  const currentSteps = allSteps[activeTab]
 
   return (
     <section className="relative px-4 py-24 md:px-6 md:py-32 overflow-hidden">
       {/* Background */}
-      <div className="absolute inset-0 bg-white" />
-      <div className="absolute top-1/4 right-0 w-96 h-96 bg-emerald-500/5 rounded-full blur-3xl" />
-      <div className="absolute bottom-1/4 left-0 w-96 h-96 bg-cyan-500/5 rounded-full blur-3xl" />
+      <div className="absolute inset-0 bg-zinc-950" />
+      <div className="absolute inset-0 grid-pattern" />
+      <div className="orb orb-cyan w-[400px] h-[400px] top-1/4 right-0 opacity-20" />
+      <div className="orb orb-violet w-[400px] h-[400px] bottom-1/4 left-0 opacity-20" style={{ animationDelay: "5s" }} />
 
       <div className="container relative mx-auto">
         <motion.div 
@@ -109,10 +108,10 @@ export function HowItWorks() {
           transition={{ duration: 0.6 }}
           className="mx-auto mb-16 text-center"
         >
-          <h2 className="text-balance text-4xl font-bold tracking-tight text-slate-900 md:text-5xl lg:text-6xl">
+          <h2 className="text-balance text-4xl font-bold tracking-tight text-white md:text-5xl lg:text-6xl">
             How it <span className="gradient-text">works</span>
           </h2>
-          <p className="mt-6 text-lg text-slate-600 md:text-xl">
+          <p className="mt-6 text-lg text-zinc-400 md:text-xl">
             Tailored experience for every role
           </p>
         </motion.div>
@@ -129,7 +128,7 @@ export function HowItWorks() {
               className="lg:w-80 flex-shrink-0 w-full"
             >
               <div className="sticky top-32">
-                <p className="mb-6 text-sm font-semibold uppercase tracking-wider text-emerald-600">
+                <p className="mb-6 text-sm font-semibold uppercase tracking-wider text-violet-400">
                   Select Role
                 </p>
 
@@ -142,10 +141,10 @@ export function HowItWorks() {
                       viewport={{ once: true }}
                       transition={{ duration: 0.3, delay: index * 0.1 }}
                       onClick={() => setActiveTab(tab)}
-                      className={`w-full text-left px-6 py-5 rounded-2xl font-semibold text-xl transition-all duration-300 ${
+                      className={`w-full text-left px-6 py-5 rounded-2xl font-semibold text-xl transition-all duration-300 border ${
                         activeTab === tab
-                          ? "bg-gradient-to-r from-emerald-500 to-cyan-500 text-white shadow-lg shadow-emerald-500/25"
-                          : "bg-slate-50 hover:bg-slate-100 text-slate-700 hover:shadow-md"
+                          ? "bg-gradient-to-r from-violet-500 to-cyan-500 text-white shadow-lg shadow-violet-500/25 border-transparent"
+                          : "bg-zinc-900 hover:bg-zinc-800 text-zinc-300 border-zinc-800 hover:border-zinc-700"
                       }`}
                     >
                       {tab}
@@ -172,21 +171,20 @@ export function HowItWorks() {
                       initial={{ opacity: 0, y: 20 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.4, delay: index * 0.1 }}
-                      whileHover={{ y: -4, transition: { duration: 0.2 } }}
-                      className="group glass-card rounded-2xl p-8 shadow-lg transition-all hover:shadow-xl"
+                      className="group glass-card rounded-2xl p-8 transition-all glass-card-hover border border-zinc-800"
                     >
                       <div className="flex items-start gap-5">
-                        <div className="flex size-14 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-500/10 to-cyan-500/10 text-emerald-600 transition-all group-hover:from-emerald-500 group-hover:to-cyan-500 group-hover:text-white group-hover:shadow-lg group-hover:shadow-emerald-500/25">
+                        <div className="flex size-14 items-center justify-center rounded-2xl bg-violet-500/10 text-violet-400 transition-all group-hover:bg-gradient-to-br group-hover:from-violet-500 group-hover:to-cyan-500 group-hover:text-white group-hover:shadow-lg group-hover:shadow-violet-500/25">
                           <item.icon className="size-7" />
                         </div>
                         <div className="flex-1">
-                          <span className="inline-block mb-2 rounded-full bg-slate-100 px-3 py-1 text-xs font-bold text-slate-500">
+                          <span className="inline-block mb-2 rounded-full bg-zinc-800 px-3 py-1 text-xs font-bold text-zinc-400">
                             STEP {item.step}
                           </span>
-                          <h3 className="text-xl font-semibold text-slate-900">
+                          <h3 className="text-xl font-semibold text-white">
                             {item.title}
                           </h3>
-                          <p className="mt-3 text-sm leading-relaxed text-slate-600">
+                          <p className="mt-3 text-sm leading-relaxed text-zinc-500">
                             {item.description}
                           </p>
                         </div>
@@ -200,5 +198,5 @@ export function HowItWorks() {
         </div>
       </div>
     </section>
-  );
+  )
 }

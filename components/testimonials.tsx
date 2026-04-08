@@ -1,10 +1,10 @@
-"use client";
+"use client"
 
-import { Card, CardContent } from "@/components/ui/card";
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-import { ChevronLeft, ChevronRight, Quote } from "lucide-react";
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { Card, CardContent } from "@/components/ui/card"
+import { Avatar, AvatarFallback } from "@/components/ui/avatar"
+import { ChevronLeft, ChevronRight, Quote, Star } from "lucide-react"
+import { useState } from "react"
+import { motion } from "framer-motion"
 
 const testimonials = [
   {
@@ -13,6 +13,7 @@ const testimonials = [
     role: "VP of People",
     company: "TechCorp",
     initials: "SC",
+    rating: 5,
   },
   {
     quote: "The AI-powered screening saves us hours every week. We can now focus on building relationships with top candidates instead of sifting through resumes.",
@@ -20,6 +21,7 @@ const testimonials = [
     role: "Talent Acquisition Lead",
     company: "Innovate Inc",
     initials: "MR",
+    rating: 5,
   },
   {
     quote: "Finally, an ATS that doesn't feel like it was built in 2005. The interface is intuitive and our entire team was onboarded in under a day.",
@@ -27,6 +29,7 @@ const testimonials = [
     role: "HR Director",
     company: "GrowthStartup",
     initials: "ET",
+    rating: 5,
   },
   {
     quote: "The pipeline view is incredibly powerful. We went from chaotic spreadsheets to a clean, visual hiring process that everyone actually enjoys using.",
@@ -34,6 +37,7 @@ const testimonials = [
     role: "Head of Talent",
     company: "Nexus Labs",
     initials: "DK",
+    rating: 5,
   },
   {
     quote: "Integration with our existing tools was seamless. The automation features have cut our manual work by more than half.",
@@ -41,6 +45,7 @@ const testimonials = [
     role: "Recruiting Manager",
     company: "ScaleFlow",
     initials: "PP",
+    rating: 5,
   },
   {
     quote: "Best investment we've made in HR tech. Our offer acceptance rate increased significantly after switching to Smart.R.",
@@ -48,25 +53,28 @@ const testimonials = [
     role: "Chief People Officer",
     company: "Vanguard Health",
     initials: "JO",
+    rating: 5,
   },
-];
+]
 
 export function Testimonials() {
-  const [currentIndex, setCurrentIndex] = useState(0);
+  const [currentIndex, setCurrentIndex] = useState(0)
+  const maxIndex = testimonials.length - 3
 
   const nextSlide = () => {
-    setCurrentIndex((prev) => (prev + 1) % (testimonials.length - 2));
-  };
+    setCurrentIndex((prev) => Math.min(prev + 1, maxIndex))
+  }
 
   const prevSlide = () => {
-    setCurrentIndex((prev) => (prev - 1 + (testimonials.length - 2)) % (testimonials.length - 2));
-  };
+    setCurrentIndex((prev) => Math.max(prev - 1, 0))
+  }
 
   return (
-    <section className="relative px-4 py-24 md:px-6 md:py-32 overflow-hidden">
+    <section id="testimonials" className="relative px-4 py-24 md:px-6 md:py-32 overflow-hidden">
       {/* Background */}
-      <div className="absolute inset-0 bg-slate-50" />
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-emerald-500/5 rounded-full blur-3xl" />
+      <div className="absolute inset-0 bg-zinc-950" />
+      <div className="absolute inset-0 grid-pattern" />
+      <div className="orb orb-violet w-[500px] h-[500px] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-20" />
 
       <div className="container relative mx-auto">
         <motion.div 
@@ -76,10 +84,10 @@ export function Testimonials() {
           transition={{ duration: 0.6 }}
           className="mx-auto mb-16 max-w-3xl text-center"
         >
-          <h2 className="text-balance text-4xl font-bold tracking-tight text-slate-900 md:text-5xl lg:text-6xl">
+          <h2 className="text-balance text-4xl font-bold tracking-tight text-white md:text-5xl lg:text-6xl">
             Loved by hiring teams <span className="gradient-text">everywhere</span>
           </h2>
-          <p className="mt-6 text-lg text-slate-600 md:text-xl">
+          <p className="mt-6 text-lg text-zinc-400 md:text-xl">
             See what our customers have to say about Smart.R
           </p>
         </motion.div>
@@ -88,16 +96,18 @@ export function Testimonials() {
           {/* Navigation Arrows */}
           <button
             onClick={prevSlide}
-            className="absolute -left-4 top-1/2 z-10 hidden h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-white shadow-lg hover:bg-slate-50 hover:shadow-xl transition-all md:flex border border-slate-100"
+            disabled={currentIndex === 0}
+            className="absolute -left-4 top-1/2 z-10 hidden h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-zinc-800 hover:bg-zinc-700 transition-all md:flex border border-zinc-700 disabled:opacity-30 disabled:cursor-not-allowed"
           >
-            <ChevronLeft className="h-5 w-5 text-slate-600" />
+            <ChevronLeft className="h-5 w-5 text-white" />
           </button>
 
           <button
             onClick={nextSlide}
-            className="absolute -right-4 top-1/2 z-10 hidden h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-white shadow-lg hover:bg-slate-50 hover:shadow-xl transition-all md:flex border border-slate-100"
+            disabled={currentIndex >= maxIndex}
+            className="absolute -right-4 top-1/2 z-10 hidden h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-zinc-800 hover:bg-zinc-700 transition-all md:flex border border-zinc-700 disabled:opacity-30 disabled:cursor-not-allowed"
           >
-            <ChevronRight className="h-5 w-5 text-slate-600" />
+            <ChevronRight className="h-5 w-5 text-white" />
           </button>
 
           {/* Testimonials Container */}
@@ -116,23 +126,28 @@ export function Testimonials() {
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: index * 0.1 }}
                 >
-                  <Card className="h-full border-0 bg-white shadow-lg rounded-2xl overflow-hidden">
+                  <Card className="h-full border-zinc-800 glass-card rounded-2xl overflow-hidden glass-card-hover">
                     <CardContent className="p-8">
-                      <div className="mb-6 flex size-10 items-center justify-center rounded-full bg-emerald-500/10">
-                        <Quote className="size-5 text-emerald-500" />
+                      {/* Rating stars */}
+                      <div className="flex gap-1 mb-6">
+                        {Array.from({ length: testimonial.rating }).map((_, i) => (
+                          <Star key={i} className="size-4 fill-violet-400 text-violet-400" />
+                        ))}
                       </div>
-                      <blockquote className="mb-8 text-slate-700 leading-relaxed">
+                      
+                      <blockquote className="mb-8 text-zinc-300 leading-relaxed">
                         &ldquo;{testimonial.quote}&rdquo;
                       </blockquote>
+                      
                       <div className="flex items-center gap-4">
-                        <Avatar className="size-12 border-2 border-white shadow-md">
-                          <AvatarFallback className="bg-gradient-to-br from-emerald-500 to-cyan-500 text-white font-semibold">
+                        <Avatar className="size-12 border-2 border-zinc-700">
+                          <AvatarFallback className="bg-gradient-to-br from-violet-500 to-cyan-500 text-white font-semibold">
                             {testimonial.initials}
                           </AvatarFallback>
                         </Avatar>
                         <div>
-                          <p className="font-semibold text-slate-900">{testimonial.author}</p>
-                          <p className="text-sm text-slate-500">
+                          <p className="font-semibold text-white">{testimonial.author}</p>
+                          <p className="text-sm text-zinc-500">
                             {testimonial.role}, {testimonial.company}
                           </p>
                         </div>
@@ -146,14 +161,14 @@ export function Testimonials() {
 
           {/* Dots indicator */}
           <div className="mt-10 flex justify-center gap-2">
-            {Array.from({ length: testimonials.length - 2 }).map((_, index) => (
+            {Array.from({ length: maxIndex + 1 }).map((_, index) => (
               <button
                 key={index}
                 onClick={() => setCurrentIndex(index)}
                 className={`h-2 rounded-full transition-all ${
                   currentIndex === index
-                    ? "w-8 bg-emerald-500"
-                    : "w-2 bg-slate-300 hover:bg-slate-400"
+                    ? "w-8 bg-violet-500"
+                    : "w-2 bg-zinc-700 hover:bg-zinc-600"
                 }`}
               />
             ))}
@@ -161,5 +176,5 @@ export function Testimonials() {
         </div>
       </div>
     </section>
-  );
+  )
 }
